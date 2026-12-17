@@ -5,9 +5,9 @@
 > [!IMPORTANT]
 > The rate at which software is delivered must never exceed the team's capacity to understand, verify and maintain it. Ensuring this remains a human responsibility, regardless of how the software was written.
 
-Cognitive debt is the delta between what is and what is understood. AI has decoupled the act of creation from the acquisition of understanding.
+Cognitive debt is the delta between what is and what is understood. AI has decoupled the act of creation from the acquisition of understanding. Managing that gap is fundamental to engineering dependable software.
 
-AI is a splendidly useful tool for writing software. You should use it, experiment with it and get as much value from it as you can. Generate as much as you like. **It's what you deliver that counts.**
+AI is an incredibly useful tool for writing software. You should use it, experiment with it and get as much value from it as you can. Generate as much as you like. **It's what you deliver that counts.**
 
 But there's a difference between generating code and engineering a system, especially one that people can depend on. I've written these principles with important, long-lived production systems in mind.
 
