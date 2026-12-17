@@ -85,6 +85,8 @@ The objective isn't to maximise the amount of code written by AI. It's to build 
 
 **It doesn't matter whether AI wrote 5% of your code or 100%. What matters is that you can stand behind it.**
 
+This document is versioned using [cognitive versioning](https://nsmith.net/cognitive-versioning/).
+
 ## Using these principles with AI agents
 
 [AGENT-PRINCIPLES.md](AGENT-PRINCIPLES.md) is a companion written for AI coding agents. It's more explicit than the principles above, because an agent needs telling things an engineer would just know.
