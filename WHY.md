@@ -14,6 +14,22 @@ I want engineers to use AI. I want them to experiment with it and benefit from i
 
 My concern is that our ability to generate software is increasing much faster than our ability to understand, verify and maintain it.
 
+## Cognitive debt
+
+Cognitive debt is the delta between what is and what is understood.
+
+Writing software has traditionally been a reciprocal process. My understanding of a problem informs the software I write, but the act of writing that software also develops my understanding of the problem.
+
+That understanding extends beyond the implementation itself. It encompasses the business domain, the requirements, the constraints and the relationships between them.
+
+AI has decoupled the act of creation from the acquisition of understanding. Software can now come into existence without the corresponding human understanding ever having been acquired.
+
+Even if AI were capable of consistently producing correct software, this problem would remain.
+
+I don't think the temporary accumulation of cognitive debt is necessarily undesirable. Generating software can itself be a means of exploring and understanding a problem. What concerns me is the sustained accumulation of that debt within systems for which humans remain responsible.
+
+Much of what follows can be understood as an attempt to manage cognitive debt.
+
 ## The nature of the software matters
 
 We increasingly hear claims from AI companies about the percentage of their code being written by AI. Understandably, this generates excitement among senior leaders in other organisations.
@@ -146,9 +162,9 @@ I don't think it makes sense to require an identical level of scrutiny for every
 
 ### Understanding through implementation
 
-There is a concern that AI-generated code may deprive engineers of the understanding they would ordinarily acquire through writing software themselves.
+Something I've noticed in my own use of AI is that I don't always develop the same depth of understanding of the business domain as I would have done through implementing the software myself.
 
-I think this depends considerably on how the engineer chooses to work.
+When AI undertakes much of the implementation, I need to be more deliberate about acquiring that understanding. It is no longer something I can assume will emerge naturally through the development process.
 
 I frequently pull generated code into my IDE and read it line by line. I'll often set breakpoints, step through its execution and examine intermediate values. This helps me understand not only the implementation but also the domain in which I'm working.
 
@@ -270,6 +286,18 @@ The important thing isn't necessarily when the decision is made. It's that signi
 This isn't intended to discourage AI from contributing to architectural decisions. Quite the opposite. AI can be extremely useful in exploring alternatives and identifying trade-offs.
 
 But it shouldn't silently determine the architecture of a system. Nor should a series of apparently minor implementation decisions gradually determine an architecture that nobody consciously chose.
+
+### Architectural drift
+
+One of my concerns with increasingly autonomous AI-assisted development is the cumulative effect of decisions made in isolation.
+
+An individual change might be correct, well tested and entirely reasonable when considered on its own. That doesn't mean it moves the system in the right direction architecturally.
+
+Over time, a succession of locally reasonable decisions can produce a system that is increasingly inconsistent, complex and difficult to understand.
+
+I think of this as a form of architectural entropy. Without deliberate stewardship, the coherence of the system may deteriorate even whilst its individual components continue to function correctly.
+
+This is one of the reasons I remain cautious about autonomous development of complex, long-lived production systems. Correctness at the level of an individual change is not necessarily evidence of correctness at the level of the system.
 
 ## 📝 5. Document the why
 
@@ -511,6 +539,10 @@ I'm not trying to invent a new software engineering discipline. I'm trying to cr
 These principles reflect my thinking at the time of writing. They aren't immutable.
 
 As my experience of AI-assisted engineering develops, I expect my thinking to develop with it.
+
+These principles are versioned using [cognitive versioning](https://nsmith.net/cognitive-versioning/). The version reflects the evolution of the thinking behind them, rather than merely the evolution of the text.
+
+A change in how I express an idea is different from an extension of that idea, and both are different from a change in what I fundamentally believe.
 
 When a principle changes, this document should explain why it changed, what I've learnt and which assumptions no longer hold.
 

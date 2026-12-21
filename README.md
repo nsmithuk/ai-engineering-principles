@@ -5,9 +5,9 @@
 > [!IMPORTANT]
 > The rate at which software is delivered must never exceed the team's capacity to understand, verify and maintain it. Ensuring this remains a human responsibility, regardless of how the software was written.
 
-AI is a splendidly useful tool for writing software. You should use it, experiment with it and get as much value from it as you can. Generate as much as you like. **It's what you deliver that counts.**
+Cognitive debt is the delta between what is and what is understood. AI has decoupled the act of creation from the acquisition of understanding. Managing that gap is fundamental to engineering dependable software.
 
-But there's a difference between generating code and engineering a system, especially one that people can depend on. I've written these principles with important, long-lived production systems in mind.
+AI is a powerful tool for writing software, but there's a difference between generating code and engineering a system, especially one that people can depend on. I've written these principles with important, long-lived production systems in mind.
 
 They're deliberately not a workflow. The emphasis is on what you deliver, not how you interact with AI.
 
@@ -82,6 +82,8 @@ It would be somewhat uncouth not to have a [WHY.md](WHY.md) of my own.
 The objective isn't to maximise the amount of code written by AI. It's to build dependable software.
 
 **It doesn't matter whether AI wrote 5% of your code or 100%. What matters is that you can stand behind it.**
+
+This document is versioned using [cognitive versioning](https://nsmith.net/cognitive-versioning/).
 
 ## Using these principles with AI agents
 
