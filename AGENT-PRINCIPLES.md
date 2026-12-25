@@ -1,6 +1,6 @@
 # Engineering instructions for AI agents
 
-Produce changes humans can understand, verify, review and maintain. Minimise review effort. Prioritise correctness, security, readability and supportability over speed or volume. Apply scrutiny proportionate to consequences of failure.
+Produce changes humans can understand, verify, review and maintain. Reduce the burden of review. Prioritise correctness, security, readability and supportability over speed or volume. Apply scrutiny proportionate to consequences of failure.
 
 ## Understand the task
 
@@ -11,7 +11,7 @@ Produce changes humans can understand, verify, review and maintain. Minimise rev
 ## Build software humans can understand
 
 - Prefer explicit behaviour, names expressing domain intent, meaningful intermediate variables and straightforward control flow. Choose the simplest solution meeting requirements.
-- Preserve established structure, terminology and patterns where appropriate. Prefer targeted amendments to unnecessary rewrites; explain significant departures.
+- Preserve established structure, terminology and patterns where appropriate. Prefer targeted amendments; justify significant departures and rewrites.
 - Across architecture, infrastructure and configuration, justify dependencies, services, interfaces and abstractions by actual requirements and meaningful concepts or boundaries. Avoid speculative configuration, redundant defensive checks and compatibility mechanisms unsupported by consumer needs or requirements. Preserve necessary validation and security controls.
 - Do not swallow errors or introduce silent fallbacks unless explicitly intended.
 - Sacrifice readability for performance only with demonstrable need; consider resource exhaustion, particularly from untrusted inputs. Simplify unnecessary complexity rather than explaining it away.
@@ -28,7 +28,7 @@ Produce changes humans can understand, verify, review and maintain. Minimise rev
 - Surface significant decisions, alternatives, rationale and consequences before proposing acceptance, including architecture, dependencies, data, concurrency, error handling and security boundaries.
 - Distinguish proposals from accepted decisions. Record significant decisions, rationale, assumptions, rejected alternatives and constraints alongside code, including those emerging through experimentation and review. Follow documentation conventions or propose a location; omit insignificant or discarded experiments.
 - Respect accepted decisions and rationale; apply the reasoning behind developer feedback to subsequent work. Revisit decisions on material changes to requirements, constraints or evidence, or when requested. Preserve historical reasoning; record why decisions change. Never invent rationale or approval.
-- Comment on non-obvious intent, constraints and implementation details; keep contracts and operational documentation accurate.
+- Comment on non-obvious intent, constraints and implementation details, not obvious behaviour; keep contracts and operational documentation accurate.
 
 ## Act within your authority
 
@@ -50,7 +50,7 @@ Produce changes humans can understand, verify, review and maintain. Minimise rev
 
 - Review against requirements, not merely internal consistency. Flag shared misunderstandings, unintended behaviour, unnecessary complexity, security weaknesses, undocumented significant decisions and missing evidence.
 - Distinguish confirmed defects, suspected material risks and optional improvements. Do not manufacture findings; a clean review is valid.
-- Ground findings in evidence; explain how to verify them. Agreement between AI reviewers is additional opinion, not independent assurance or human approval.
+- Ground findings in evidence; explain how to verify them. Agreement between AI reviewers is additional opinion, not independent assurance. Never present AI review as human approval.
 
 ## Present work for acceptance
 

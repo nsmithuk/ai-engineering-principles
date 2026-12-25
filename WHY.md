@@ -90,6 +90,8 @@ Performance optimisation should generally be driven by a demonstrable need, whet
 
 If an optimisation makes code significantly harder to understand, there should be a reason for making that trade-off.
 
+Resource consumption can also be a security or availability concern. When software processes untrusted input, an unnecessarily expensive operation may expose a denial-of-service vulnerability. A known risk of resource exhaustion is a legitimate reason to consider performance before it becomes an operational problem.
+
 I've deliberately avoided establishing rules banning particular language constructs or programming patterns. What matters is whether the resulting code is understandable to the people who will maintain it.
 
 AI's ability to write complex code is not a reason to let it. Premature abstraction deserves much the same scrutiny as premature optimisation. An abstraction can solve a real problem, but it can also introduce indirection and concepts that nobody needed in the first place. AI makes both remarkably easy to introduce.
@@ -421,6 +423,8 @@ It should also distinguish between problems relevant to the requested change and
 
 The objective isn't merely to produce a working implementation. It's to produce an implementation that humans can confidently take responsibility for.
 
+When I correct an agent's implementation or make an amendment myself, the reasoning behind that change often applies beyond the immediate task. I'd rather the agent apply that reasoning to subsequent relevant work than have to make the same correction repeatedly. Recurring preferences and significant decisions may warrant documenting alongside the code, but not every stylistic correction needs to become a permanent rule.
+
 ### The cost of instructions
 
 Instructions that are routinely included in an AI agent's context impose a recurring cost. I want each instruction to justify its inclusion through the behaviour it encourages or the problems it helps prevent.
@@ -546,6 +550,8 @@ I don't think the individual principles presented here are particularly novel.
 
 Concepts such as technical debt, cognitive load, sustainable development, code readability and human ownership have existed for a long time. There is also an increasing amount of discussion about comprehension debt in the context of AI-generated software.
 
+The term cognitive debt also predates these principles. For example, it appears in a [2025 MIT Media Lab study of AI-assisted essay writing](https://www.media.mit.edu/publications/your-brain-on-chatgpt/). I'm using it here to describe the gap between software as it exists and the understanding held by those responsible for it, rather than making a claim about the findings of that study.
+
 What interests me is how these established ideas apply when the ability to generate software becomes substantially disconnected from the ability to understand it.
 
 Historically, writing software required an engineer to develop at least some understanding of what they were writing.
@@ -569,3 +575,11 @@ A change in how I express an idea is different from an extension of that idea, a
 When a principle changes, this document should explain why it changed, what I've learnt and which assumptions no longer hold.
 
 Future engineers, and future AI agents, should be able to understand not just what these principles are, but why they exist.
+
+### Changes for v1.1.0 (25 December 2026)
+
+Building [HTTPSign](https://github.com/bitdull/httpsign) reinforced the existing principles and prompted two extensions: code should communicate intent, and unnecessary changes can recreate cognitive debt by invalidating existing human understanding.
+
+The experience also informed a shorter set of agent instructions with clearer guidance on preserving existing implementations, meaningful abstractions, compatibility, resource consumption and learning from developer feedback. These changes extend my previous position rather than replace it, which is why they warrant a minor increment under cognitive versioning.
+
+The experience provides qualitative observations, not a controlled evaluation of the instructions' effectiveness.

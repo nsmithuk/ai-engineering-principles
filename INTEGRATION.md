@@ -32,12 +32,12 @@ See [Claude Code memory and instructions](https://code.claude.com/docs/en/memory
 
 ## OpenCode
 
-Global: merge the following into `~/.config/opencode/opencode.json`. Replace the example absolute path with your own.
+Global: merge the following into `~/.config/opencode/opencode.json`.
 
 ```json
 {
   "instructions": [
-    "/absolute/path/to/AGENT-PRINCIPLES.md"
+    "~/.config/ai-engineering-principles/AGENT-PRINCIPLES.md"
   ]
 }
 ```
@@ -52,23 +52,25 @@ Per project: merge the following into the project's `opencode.json`:
 }
 ```
 
-OpenCode also supports remote instruction URLs. Once this repository is public and a release exists, a versioned URL could look like this:
+OpenCode also supports remote instruction URLs. Pin a reviewed commit SHA to avoid unexpected changes. This example uses the commit tagged `v1.0.1`:
 
 ```json
 {
   "instructions": [
-    "https://raw.githubusercontent.com/nsmithuk/ai-engineering-principles/v1.0.0/AGENT-PRINCIPLES.md"
+    "https://raw.githubusercontent.com/nsmithuk/ai-engineering-principles/5d60ed4464145ad4cb7ca66401cd40ef20ac6e42/AGENT-PRINCIPLES.md"
   ]
 }
 ```
 
-This is an illustrative future release URL, not a currently published release.
+Review the version you intend to adopt and replace the commit SHA when upgrading deliberately.
 
-See [OpenCode rules](https://opencode.ai/docs/rules/).
+See [OpenCode instructions](https://opencode.ai/docs/instructions/).
 
 ## OpenAI Codex
 
-Global: add the contents of AGENT-PRINCIPLES.md to your existing `~/.codex/AGENTS.md`. If you do not already have a global instructions file, you can instead create a symbolic link:
+Global: add the contents of AGENT-PRINCIPLES.md to your existing `~/.codex/AGENTS.md`. A non-empty `~/.codex/AGENTS.override.md` takes precedence, so incorporate the principles there if it is the active global instructions file. If `CODEX_HOME` is set, use that directory instead of `~/.codex`.
+
+If you do not already have a global instructions file, you can instead create a symbolic link:
 
 ```bash
 mkdir -p ~/.codex
@@ -77,7 +79,7 @@ ln -s ~/.config/ai-engineering-principles/AGENT-PRINCIPLES.md ~/.codex/AGENTS.md
 
 Per project: incorporate the contents into the project's root `AGENTS.md`. Do not overwrite existing project instructions. Review nested instructions and overrides to ensure the principles remain applicable.
 
-See [Codex AGENTS.md guidance](https://developers.openai.com/codex/guides/agents-md/).
+See [Codex AGENTS.md guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
 ## Other agents
 
@@ -85,7 +87,7 @@ For other tools, use their supported global or project-specific instruction mech
 
 ## Versioning and production systems
 
-The intention is to publish versioned releases so teams can adopt and review changes deliberately.
+Versioned tags allow teams to adopt and review changes deliberately.
 
 For important production systems, particularly those where failure has significant consequences:
 
