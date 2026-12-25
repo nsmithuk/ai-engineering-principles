@@ -78,6 +78,12 @@ AI is quite capable of combining several lines of code into a single, syntactica
 
 **Fewer lines of code do not necessarily mean less complexity.**
 
+Readability isn't simply about how easily an engineer can interpret an individual line of code. Good code also communicates an understanding of the problem being solved.
+
+A well-named intermediate variable, for example, might contribute nothing to the functionality of the software but considerably improve an engineer's ability to follow the implementation, inspect its execution and understand its intent.
+
+I don't consider such variables redundant merely because they could be eliminated.
+
 For much of the software we build, performance is not the primary concern. Particularly when developing critical systems, I would prioritise correctness, readability and supportability.
 
 Performance optimisation should generally be driven by a demonstrable need, whether that's an existing performance problem or a known requirement.
@@ -193,6 +199,14 @@ I would generally prefer lots of small changes over a few large ones.
 The appropriate size of a change should be determined by its complexity, criticality and the reviewer's ability to understand its impact, rather than an arbitrary number of lines.
 
 Sometimes a larger change may be easier to understand as a whole. Conversely, a very small change can have significant consequences across a system. Splitting a change into several commits doesn't necessarily reduce the amount of reasoning needed to understand their combined impact.
+
+### Preserve existing understanding
+
+Cognitive debt can also be introduced by changing software that was previously well understood. An implementation might be replaced with another that is functionally equivalent and no more complex, yet the engineers maintaining it must reacquire their understanding.
+
+When working with AI, I've found that a relatively small request can sometimes result in a disproportionately large rewrite. The cost of that change isn't necessarily apparent from the resulting code in isolation.
+
+Existing human understanding has value and should be considered when evaluating the benefits of a change.
 
 ### Make increments meaningful
 
@@ -406,6 +420,14 @@ That means producing focused changes, following established patterns, identifyin
 It should also distinguish between problems relevant to the requested change and unrelated problems it happens to discover. Automatically fixing everything it finds can make a relatively simple change considerably harder to review.
 
 The objective isn't merely to produce a working implementation. It's to produce an implementation that humans can confidently take responsibility for.
+
+### The cost of instructions
+
+Instructions that are routinely included in an AI agent's context impose a recurring cost. I want each instruction to justify its inclusion through the behaviour it encourages or the problems it helps prevent.
+
+As my experience develops, I would rather refine existing instructions than continually accumulate new ones. The objective is not to document every conceivable engineering mistake, but to communicate the engineering judgement that helps an agent make better decisions.
+
+The instructions themselves should adhere to the principle that complexity must earn its place.
 
 ### A self-contained document
 
