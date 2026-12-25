@@ -52,17 +52,17 @@ Per project: merge the following into the project's `opencode.json`:
 }
 ```
 
-OpenCode also supports remote instruction URLs. Pin a reviewed commit SHA to avoid unexpected changes. This example uses the commit tagged `v1.0.1`:
+OpenCode also supports remote instruction URLs. Pin a reviewed version tag rather than a moving branch. This example uses `v1.1.0`:
 
 ```json
 {
   "instructions": [
-    "https://raw.githubusercontent.com/nsmithuk/ai-engineering-principles/5d60ed4464145ad4cb7ca66401cd40ef20ac6e42/AGENT-PRINCIPLES.md"
+    "https://raw.githubusercontent.com/nsmithuk/ai-engineering-principles/v1.1.0/AGENT-PRINCIPLES.md"
   ]
 }
 ```
 
-Review the version you intend to adopt and replace the commit SHA when upgrading deliberately.
+Review the version you intend to adopt and update the tag when upgrading deliberately.
 
 See [OpenCode instructions](https://opencode.ai/docs/instructions/).
 
@@ -92,7 +92,7 @@ Versioned tags allow teams to adopt and review changes deliberately.
 For important production systems, particularly those where failure has significant consequences:
 
 - Prefer a reviewed local copy committed to the project or distributed through controlled configuration.
-- If retrieving remotely, pin an immutable commit SHA rather than a mutable branch or tag.
+- If retrieving remotely, pin a reviewed version tag rather than a moving branch. Use an immutable commit SHA where immutability is required.
 - Review changes before adopting a new version.
 - Confirm the agent actually loads the instructions and check how more specific instructions interact with them.
 - Do not rely on agent instructions as an enforcement mechanism. Retain independent tests, security controls and human review.
