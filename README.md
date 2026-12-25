@@ -19,6 +19,8 @@ Optimise software for the humans who will maintain it, from individual lines of 
 
 I'd rather read five obvious lines of code than decipher one clever one.
 
+Code should communicate the intent behind the implementation, not just its behaviour.
+
 Optimise for performance when you have a reason to, not just because you can.
 
 Premature optimisation was once the root of all evil. Then came premature abstraction. With AI, we now get both. At speed!
@@ -48,6 +50,8 @@ AI can write a thousand lines of code in seconds. Unfortunately, you can't read 
 There is no magic number of lines. **A change needs to be small enough for a reviewer to understand its impact and establish confidence in it.**
 
 Small doesn't mean pointless, though. A change you can't run is hard to judge. Balance the trade-offs.
+
+Unnecessary changes to code that people already understand create cognitive debt, even when the resulting code is equally understandable.
 
 ## 🔍 3. Be satisfied that it's correct
 
